@@ -1,0 +1,558 @@
+/* ==========================================================================
+   GalMovie — 属性检查器
+   与 app.css 的基础骨架配合；这里定义检查器内部所有细节样式
+   ========================================================================== */
+
+.inspector-panel .panel-head {
+  padding: 0 8px 0 10px;
+  gap: 7px;
+}
+.inspector-panel .panel-head .icon-btn {
+  width: 24px;
+  height: 24px;
+}
+.inspector-panel .tabs {
+  padding: 0 6px;
+}
+.inspector-panel .tab {
+  height: 30px;
+}
+.inspector-panel .inspector-scroll {
+  padding: 10px 10px 36px;
+}
+
+/* ---------- 单选头部 ---------- */
+.inspector-panel .inspector-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin-bottom: 10px;
+  padding: 2px 2px 0;
+}
+.inspector-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--line);
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.inspector-head-main {
+  flex: 1;
+  min-width: 0;
+}
+.inspector-title-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 26px;
+}
+.inspector-title {
+  font-size: 13.5px;
+  font-weight: 650;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+.inspector-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  box-shadow: 0 0 7px 1px currentColor;
+}
+.inspector-sub {
+  font-size: 11px;
+  color: var(--text-dim);
+  margin-top: 2px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  line-height: 1.45;
+}
+
+/* ---------- 时间条 ---------- */
+.inspector-timebar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding: 6px 9px;
+  margin-bottom: 9px;
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-m);
+}
+.inspector-time-label {
+  font-size: 11px;
+  color: var(--text-3);
+  white-space: nowrap;
+}
+.inspector-unit {
+  font-size: 10.5px;
+  color: var(--text-dim);
+}
+.inspector-timebar .num-input {
+  height: 26px;
+}
+.inspector-link {
+  font-size: 11px;
+  color: var(--accent);
+  padding: 2px 3px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+.inspector-link:hover {
+  text-decoration: underline;
+}
+
+/* ---------- 批量 / 混合选择 ---------- */
+.inspector-batchbar {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 10px;
+  margin-bottom: 9px;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-line);
+  border-radius: var(--radius-m);
+  color: #cdd9ff;
+  font-size: 12px;
+}
+.inspector-batchbar b {
+  font-weight: 700;
+}
+.inspector-batchbar.mixed {
+  background: rgba(224, 163, 78, 0.12);
+  border-color: rgba(224, 163, 78, 0.32);
+  color: #f0c58a;
+}
+.inspector-type-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: 8px;
+}
+.inspector-type-group {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 9px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg-2);
+  font-size: 12px;
+  color: var(--text-2);
+}
+.inspector-type-group:hover {
+  background: var(--bg-3);
+  border-color: var(--line-strong);
+  color: var(--text);
+}
+.inspector-type-group .badge {
+  margin-left: auto;
+}
+.inspector-type-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* ---------- 分组 ---------- */
+.inspector-panel .inspector-section {
+  margin-bottom: 8px;
+  padding: 9px 10px 3px;
+  background: var(--bg-2);
+}
+.inspector-panel .inspector-section-title {
+  margin-bottom: 8px;
+  font-size: 10.5px;
+  letter-spacing: 0.07em;
+  color: var(--text-3);
+}
+.inspector-panel .inspector-section-title .inspector-dim {
+  font-size: 10px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.inspector-panel .inspector-section .field {
+  margin-bottom: 9px;
+}
+.inspector-panel .inspector-section .textarea {
+  min-height: 60px;
+}
+
+/* ---------- 行 ---------- */
+.inspector-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.inspector-field.vertical {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+}
+.inspector-label {
+  width: 68px;
+  flex-shrink: 0;
+  font-size: 11.5px;
+  color: var(--text-3);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  line-height: 1.35;
+}
+.inspector-field.vertical .inspector-label {
+  width: auto;
+}
+.inspector-hint-inline {
+  font-size: 10px;
+  color: var(--text-dim);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.inspector-control {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.inspector-control > .select,
+.inspector-control > .input {
+  flex: 1;
+  min-width: 0;
+}
+.inspector-control > .num-input {
+  flex-shrink: 0;
+}
+.inspector-control input[type='range'] {
+  flex: 1;
+  min-width: 36px;
+}
+.inspector-field.vertical .inspector-control {
+  display: block;
+}
+.inspector-hint {
+  font-size: 11px;
+  color: var(--text-dim);
+  line-height: 1.6;
+  margin: 2px 0 8px;
+}
+.inspector-dim {
+  font-size: 11px;
+  color: var(--text-dim);
+}
+.inspector-sub-line {
+  font-size: 10.5px;
+  color: var(--text-dim);
+  margin: -1px 0 8px;
+  line-height: 1.5;
+}
+.inspector-empty {
+  padding: 10px;
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius-s);
+  font-size: 11.5px;
+  color: var(--text-dim);
+  text-align: center;
+  line-height: 1.6;
+}
+.inspector-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 44px 20px;
+  color: var(--text-3);
+  font-size: 12.5px;
+  text-align: center;
+}
+.inspector-empty-state svg {
+  opacity: 0.45;
+}
+.inspector-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--text-dim);
+  padding: 1px 0 5px;
+}
+.inspector-meta b {
+  color: var(--text-2);
+  font-weight: 500;
+}
+.inspector-quickrow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 2px 0 9px;
+}
+.inspector-quick-label {
+  font-size: 11px;
+  color: var(--text-dim);
+  margin-right: 2px;
+}
+.inspector-subtabs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+/* ---------- 可留空数字的「设置」按钮 ---------- */
+.inspector-set-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 26px;
+  padding: 0 8px;
+  border-radius: 5px;
+  border: 1px dashed var(--line-strong);
+  color: var(--text-3);
+  font-size: 11.5px;
+  transition: color 0.12s, border-color 0.12s, background 0.12s;
+}
+.inspector-set-btn:hover {
+  color: var(--accent);
+  border-color: var(--accent-line);
+  background: var(--accent-soft);
+}
+
+/* ---------- 差分表情缩略图 ---------- */
+.sprite-thumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.sprite-thumb {
+  width: 56px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 3px 3px 4px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: var(--bg-1);
+  transition: border-color 0.12s, background 0.12s;
+}
+.sprite-thumb img,
+.sprite-thumb-holder {
+  width: 48px;
+  height: 48px;
+  border-radius: 4px;
+  object-fit: cover;
+  background: var(--bg-3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-dim);
+  flex-shrink: 0;
+}
+.sprite-thumb:hover {
+  border-color: var(--line-strong);
+  background: var(--bg-3);
+}
+.sprite-thumb.on {
+  border-color: var(--accent-line);
+  background: var(--accent-soft);
+  box-shadow: inset 0 0 0 1px var(--accent-line);
+}
+.sprite-thumb-name {
+  font-size: 10px;
+  color: var(--text-3);
+  max-width: 50px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  line-height: 1.3;
+}
+.sprite-thumb.on .sprite-thumb-name {
+  color: #cdd9ff;
+}
+
+/* ---------- 背景 / 插图素材网格 ---------- */
+.asset-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(68px, 1fr));
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.asset-tile {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  border-radius: 5px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--bg-1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-dim);
+  transition: border-color 0.12s, box-shadow 0.12s;
+}
+.asset-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.asset-tile-fill {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(124, 156, 255, 0.3), rgba(0, 0, 0, 0.7));
+}
+.asset-tile-label {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 2px 4px;
+  font-size: 9.5px;
+  color: #e9edf7;
+  background: linear-gradient(180deg, transparent, rgba(4, 6, 10, 0.85));
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: left;
+}
+.asset-tile:hover {
+  border-color: var(--line-strong);
+}
+.asset-tile.on {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent-line);
+}
+.asset-grid .inspector-empty {
+  grid-column: 1 / -1;
+}
+
+/* ---------- 预设 chips ---------- */
+.inspector-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 8px;
+}
+.preset-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 13px;
+  border: 1px solid var(--line);
+  background: var(--bg-1);
+  color: var(--text-2);
+  font-size: 11.5px;
+  transition: background 0.12s, color 0.12s, border-color 0.12s;
+}
+.preset-chip:hover {
+  background: var(--bg-3);
+  border-color: var(--line-strong);
+  color: var(--text);
+}
+.preset-chip.on {
+  background: var(--accent-soft);
+  border-color: var(--accent-line);
+  color: #cdd9ff;
+}
+.preset-chip-icon {
+  font-size: 12px;
+  line-height: 1;
+}
+
+/* ---------- 对话框样式列表 ---------- */
+.style-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.style-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg-1);
+  cursor: pointer;
+}
+.style-item:hover {
+  background: var(--bg-3);
+}
+.style-item.on {
+  border-color: var(--accent-line);
+  background: var(--accent-soft);
+}
+.style-swatch {
+  width: 22px;
+  height: 16px;
+  border-radius: 4px;
+  border: 1.5px solid var(--line-strong);
+  flex-shrink: 0;
+}
+.style-item-name {
+  font-size: 12px;
+  color: var(--text-2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.style-item.on .style-item-name {
+  color: var(--text);
+}
+.style-item-act {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  color: var(--text-dim);
+  flex-shrink: 0;
+}
+.style-item-act:hover {
+  background: var(--bg-4);
+  color: var(--text);
+}
+.style-item-act.danger:hover {
+  color: var(--danger);
+}
+.style-item-act.disabled {
+  opacity: 0.28;
+  pointer-events: none;
+}
+
+/* ---------- 工程概览 ---------- */
+.inspector-kv {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 22px;
+  font-size: 11.5px;
+  color: var(--text-3);
+}
+.inspector-kv b {
+  color: var(--text);
+  font-weight: 550;
+  font-size: 12px;
+  margin-left: auto;
+}
+.inspector-kv .kbd {
+  min-width: 42px;
+  text-align: center;
+}
+.inspector-kv span:not(.kbd):not(.spacer) {
+  color: var(--text-2);
+}
